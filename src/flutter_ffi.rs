@@ -2724,6 +2724,18 @@ pub fn main_clear_trusted_devices() -> hbb_common::anyhow::Result<()> {
         .map(|_| ())
 }
 
+pub fn main_get_incoming_session_history() -> String {
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
+    return crate::incoming_history::get();
+    #[cfg(any(target_os = "android", target_os = "ios"))]
+    return "[]".to_owned();
+}
+
+pub fn main_clear_incoming_session_history() {
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
+    crate::incoming_history::clear();
+}
+
 pub fn main_max_encrypt_len() -> SyncReturn<usize> {
     SyncReturn(max_encrypt_len())
 }

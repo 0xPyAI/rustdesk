@@ -178,6 +178,7 @@ pub const OPTION_ALLOW_REMOTE_CM_MODIFICATION: &str = "allow-remote-cm-modificat
 pub const OPTION_ALLOW_SYNC_CLIPBOARD_BETWEEN_SESSIONS: &str =
     "allow-sync-clipboard-between-sessions";
 pub const OPTION_ALLOW_UNICODE_INPUT: &str = "allow-unicode-input";
+pub const OPTION_ALLOW_INCOMING_SESSION_HISTORY: &str = "allow-incoming-session-history";
 
 pub const OPTION_PRINTER_INCOMING_JOB_ACTION: &str = "printer-incomming-job-action";
 pub const OPTION_PRINTER_ALLOW_AUTO_PRINT: &str = "allow-printer-auto-print";
@@ -272,6 +273,7 @@ pub const KEYS_LOCAL_SETTINGS: &[&str] = &[
     OPTION_DISABLE_DISCOVERY_PANEL,
     OPTION_PRE_ELEVATE_SERVICE,
     OPTION_ALLOW_REMOTE_CM_MODIFICATION,
+    OPTION_ALLOW_INCOMING_SESSION_HISTORY,
     OPTION_ALLOW_SYNC_CLIPBOARD_BETWEEN_SESSIONS,
     OPTION_ENABLE_CHECK_UPDATE,
     OPTION_PRINTER_INCOMING_JOB_ACTION,
