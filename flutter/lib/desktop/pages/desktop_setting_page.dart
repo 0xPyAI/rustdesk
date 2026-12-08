@@ -1474,7 +1474,9 @@ class _SafetyState extends State<_Safety> with AutomaticKeepAliveClientMixin {
           reverse: false, enabled: enabled),
       _OptionCheckBox(context, 'Show incoming sessions in Recent sessions',
           kOptionEnableIncomingSessionHistory,
-          isServer: false, enabled: enabled),
+          isServer: false,
+          enabled: enabled,
+          update: (_) => bind.mainLoadRecentPeers()),
       if (bind.mainIsInstalled())
         _OptionCheckBox(context, 'allow-only-conn-window-open-tip',
             'allow-only-conn-window-open',
