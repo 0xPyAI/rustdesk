@@ -7,7 +7,7 @@ import 'package:flutter_hbb/models/platform_model.dart';
 import 'package:get/get.dart';
 
 void showIncomingSessionHistory() async {
-  final RxList<Map<String, dynamic>> rows = RxList.empty();
+  final RxList<Map<String, dynamic>> rows = RxList.empty(growable: true);
   try {
     final history = jsonDecode(await bind.mainGetIncomingSessionHistory());
     rows.addAll((history as List).cast<Map<String, dynamic>>());
