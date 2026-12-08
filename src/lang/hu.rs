@@ -834,8 +834,6 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("Enable Unicode input", "Unicode-bevitel engedélyezése"),
         ("unicode-input-tip", "Az olyan eszközök által küldött Unicode-szöveg rögzítése, mint a KeePassXC Auto-Type. Az 1. bemeneti forrást igényli."),
         ("Remote terminal access requires an active desktop session", "A terminál távoli eléréséhez aktív asztali munkamenet szükséges"),
-        ("Keep a history of incoming sessions", ""),
-        ("Incoming session history", ""),
-        ("End", ""),
+        ("Show incoming sessions in Recent sessions", ""),
     ].iter().cloned().collect();
 }

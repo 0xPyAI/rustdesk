@@ -22,6 +22,8 @@ class Peer {
   String device_group_name;
   String note;
   bool? sameServer;
+  // Last time this peer connected to this device (ms since epoch), or 0.
+  int incoming = 0;
 
   String getId() {
     if (alias != '') {
@@ -45,6 +47,7 @@ class Peer {
         loginName = json['loginName'] ?? '',
         device_group_name = json['device_group_name'] ?? '',
         note = json['note'] is String ? json['note'] : '',
+        incoming = int.tryParse('${json['incoming'] ?? ''}') ?? 0,
         sameServer = json['same_server'];
 
   Map<String, dynamic> toJson() {

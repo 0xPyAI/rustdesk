@@ -1840,14 +1840,6 @@ class RustdeskImpl {
     throw UnimplementedError("mainClearTrustedDevices");
   }
 
-  Future<String> mainGetIncomingSessionHistory({dynamic hint}) {
-    throw UnimplementedError("mainGetIncomingSessionHistory");
-  }
-
-  Future<void> mainClearIncomingSessionHistory({dynamic hint}) {
-    throw UnimplementedError("mainClearIncomingSessionHistory");
-  }
-
   Future<String> getVoiceCallInputDevice({required bool isCm, dynamic hint}) {
     throw UnimplementedError("getVoiceCallInputDevice");
   }

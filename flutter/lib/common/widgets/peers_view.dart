@@ -130,6 +130,12 @@ class _PeersViewState extends State<_PeersView>
   void onWindowFocus() {
     _queryCount = 0;
     _isActive = true;
+    // The connection manager adds incoming sessions to the recent peers.
+    if (isDesktop &&
+        widget.peers.loadEvent == LoadEvent.recent &&
+        mainGetLocalBoolOptionSync(kOptionEnableIncomingSessionHistory)) {
+      bind.mainLoadRecentPeers();
+    }
   }
 
   @override

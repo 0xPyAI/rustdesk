@@ -1509,6 +1509,8 @@ fn load_recent_peers(
 
 pub fn main_load_recent_peers() {
     let push_to_flutter = |peers, ids| {
+        #[cfg(not(any(target_os = "android", target_os = "ios")))]
+        let peers = crate::incoming_history::add_to_recent_peers(peers);
         let mut data = HashMap::from([("name", "load_recent_peers".to_owned()), ("peers", peers)]);
         if let Some(ids) = ids {
             data.insert("ids", ids);
@@ -1880,6 +1882,8 @@ pub fn main_device_name(name: String) {
 
 pub fn main_remove_peer(id: String) {
     PeerConfig::remove(&id);
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
+    crate::incoming_history::remove(&id);
 }
 
 pub fn main_has_hwcodec() -> SyncReturn<bool> {
@@ -2722,18 +2726,6 @@ pub fn main_clear_trusted_devices() -> hbb_common::anyhow::Result<()> {
         .build()?
         .block_on(crate::ipc::trusted_devices(authority::Request::Clear))
         .map(|_| ())
-}
-
-pub fn main_get_incoming_session_history() -> String {
-    #[cfg(not(any(target_os = "android", target_os = "ios")))]
-    return crate::incoming_history::get();
-    #[cfg(any(target_os = "android", target_os = "ios"))]
-    return "[]".to_owned();
-}
-
-pub fn main_clear_incoming_session_history() {
-    #[cfg(not(any(target_os = "android", target_os = "ios")))]
-    crate::incoming_history::clear();
 }
 
 pub fn main_max_encrypt_len() -> SyncReturn<usize> {

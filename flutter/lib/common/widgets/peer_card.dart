@@ -193,6 +193,7 @@ class _PeerCardState extends State<_PeerCard>
                           overflow: TextOverflow.ellipsis,
                           style: Theme.of(context).textTheme.titleSmall,
                         )),
+                        getIncoming(peer.incoming),
                       ]).marginOnly(top: isPortrait ? 0 : 2),
                       Row(
                         children: [
@@ -375,6 +376,7 @@ class _PeerCardState extends State<_PeerCard>
                           overflow: TextOverflow.ellipsis,
                           style: Theme.of(context).textTheme.titleSmall,
                         )),
+                        getIncoming(peer.incoming),
                       ]).paddingSymmetric(vertical: 8)),
                       checkBoxOrActionMoreLandscape(peer, isTile: false),
                     ],
@@ -1484,6 +1486,17 @@ Widget getOnline(double rightPadding, bool online) {
           padding: EdgeInsets.fromLTRB(0, 4, rightPadding, 4),
           child: CircleAvatar(
               radius: 3, backgroundColor: online ? Colors.green : kColorWarn)));
+}
+
+Widget getIncoming(int incoming) {
+  if (incoming <= 0) return const SizedBox.shrink();
+  final time =
+      DateTime.fromMillisecondsSinceEpoch(incoming).toString().substring(0, 19);
+  return Tooltip(
+    message: '${translate('Incoming connection')}: $time',
+    waitDuration: const Duration(seconds: 1),
+    child: const Icon(Icons.call_received, size: 14),
+  ).marginOnly(left: 4);
 }
 
 Widget build_more(BuildContext context,

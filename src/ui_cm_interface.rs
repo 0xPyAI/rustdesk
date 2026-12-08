@@ -284,8 +284,6 @@ impl<T: InvokeUiCM> ConnectionManager<T> {
     }
 
     fn remove_connection(&self, id: i32, close: bool) {
-        #[cfg(not(any(target_os = "android", target_os = "ios")))]
-        crate::incoming_history::on_removed(id);
         if close {
             CLIENTS.write().unwrap().remove(&id);
         } else {

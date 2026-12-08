@@ -13,7 +13,6 @@ import 'package:flutter_hbb/desktop/pages/desktop_home_page.dart';
 import 'package:flutter_hbb/common/widgets/keyboard_shortcuts/page_body.dart';
 import 'package:flutter_hbb/desktop/pages/desktop_keyboard_shortcuts_page.dart';
 import 'package:flutter_hbb/desktop/pages/desktop_tab_page.dart';
-import 'package:flutter_hbb/desktop/widgets/incoming_session_history.dart';
 import 'package:flutter_hbb/desktop/widgets/remote_toolbar.dart';
 import 'package:flutter_hbb/mobile/widgets/dialog.dart';
 import 'package:flutter_hbb/models/platform_model.dart';
@@ -1473,31 +1472,15 @@ class _SafetyState extends State<_Safety> with AutomaticKeepAliveClientMixin {
       _OptionCheckBox(context, 'keep-awake-during-incoming-sessions-label',
           kOptionKeepAwakeDuringIncomingSessions,
           reverse: false, enabled: enabled),
-      incomingSessionHistory(enabled),
+      _OptionCheckBox(context, 'Show incoming sessions in Recent sessions',
+          kOptionEnableIncomingSessionHistory,
+          isServer: false, enabled: enabled),
       if (bind.mainIsInstalled())
         _OptionCheckBox(context, 'allow-only-conn-window-open-tip',
             'allow-only-conn-window-open',
             reverse: false, enabled: enabled),
       if (bind.mainIsInstalled() && !isUnlockPinDisabled()) unlockPin()
     ]);
-  }
-
-  Widget incomingSessionHistory(bool enabled) {
-    return Row(
-      children: [
-        Flexible(
-          child: _OptionCheckBox(context, 'Keep a history of incoming sessions',
-              kOptionAllowIncomingSessionHistory,
-              isServer: false, enabled: enabled, update: (_) {
-            setState(() {});
-          }),
-        ),
-        if (mainGetLocalBoolOptionSync(kOptionAllowIncomingSessionHistory))
-          ElevatedButton(
-              onPressed: enabled ? showIncomingSessionHistory : null,
-              child: Text(translate('Incoming session history'))),
-      ],
-    );
   }
 
   shareRdp(BuildContext context, bool enabled) {
